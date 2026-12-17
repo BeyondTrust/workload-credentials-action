@@ -70,6 +70,15 @@ export function parseSecretInput(input: string): SecretRequest[] {
       throw new Error(`Secret entry ${index + 1}: "output-name" must end with "*" when "key" is not specified.`);
     }
 
+    // Export-all to env without a prefix would let field names in the secret pick arbitrary
+    // env var names (e.g. GIT_SSH_COMMAND, LD_PRELOAD, BASH_ENV) for every later step.
+    if (!key && exportToEnv && !prefix) {
+      throw new Error(
+        `Secret entry ${index + 1}: "export-to-env" requires a non-empty "output-name" prefix (e.g. "APP_*") when "key" is not specified. ` +
+          `Alternatively, list each field with "key" (and "output-name" to keep a specific env var name).`,
+      );
+    }
+
     const outputNameBody = isPrefix ? prefix : alias;
     if (outputNameBody.length > 0 && !OUTPUT_NAME_REGEX.test(outputNameBody)) {
       throw new Error(
@@ -171,21 +180,6 @@ export async function run(): Promise<void> {
       const envNames = new Set<string>();
       for (const req of requests) {
         const keys = req.key ? [req.key] : Object.keys(cache.get(req.path)!);
-
-        // Without "key", env var names come from the secret payload rather than from this
-        // workflow. A prefix confines them to a namespace the author chose, so no field name
-        // can reach a variable a later tool reads. This is what bounds the blast radius
-        // without having to predict which names are dangerous; the reserved-name check below
-        // only backstops prefixes too short or too generic to confine anything.
-        if (req.exportToEnv && !req.key && !req.prefix) {
-          throw new Error(
-            `Secret entry for "${req.path}": "export-to-env" without "key" requires an "output-name" prefix, ` +
-              `e.g. output-name: "APP_*". Field names come from the secret rather than from this workflow, ` +
-              `so they are namespaced instead of becoming environment variable names directly. ` +
-              `To control the exact name, request the field explicitly: ` +
-              `{ path: "${req.path}", key: "FIELD", output-name: "YOUR_NAME", export-to-env: true }.`,
-          );
-        }
 
         for (const k of keys) {
           const name = resolveOutputName(req, k);

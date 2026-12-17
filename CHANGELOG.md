@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.3](https://github.com/BeyondTrust/workload-credentials-action/compare/v1.0.2...v1.0.3) (2026-10-22)
+
+
+### Bug Fixes
+
+* **deps:** bump brace-expansion override to 5.0.12 ([#113](https://github.com/BeyondTrust/workload-credentials-action/issues/113)) ([163fce8](https://github.com/BeyondTrust/workload-credentials-action/commit/163fce87067625b5c9c16b2c302100669bf95664))
+* **deps:** drop sprintf-js by overriding js-yaml 3's argparse to 2.x ([#115](https://github.com/BeyondTrust/workload-credentials-action/issues/115)) ([451f19d](https://github.com/BeyondTrust/workload-credentials-action/commit/451f19d47a9eed4e70d81a7e1cf8bc57d85ff84d))
+* require prefix when export-to-env is true ([#118](https://github.com/BeyondTrust/workload-credentials-action/issues/118)) ([a4b2c1f](https://github.com/BeyondTrust/workload-credentials-action/commit/a4b2c1ff48976bd66ec6a76b94e88346887111dd))
+
+## [1.0.2](https://github.com/BeyondTrust/workload-credentials-action/compare/v1.0.1...v1.0.2) (2026-09-29)
+
+
+### Bug Fixes
+
+* **deps:** bump js-yaml past GHSA-2883-xcg3-v3hh ([#101](https://github.com/BeyondTrust/workload-credentials-action/issues/101)) ([8fb386e](https://github.com/BeyondTrust/workload-credentials-action/commit/8fb386ecb6677f5e7745c8601d87012d7c136d85))
+* **deps:** bump js-yaml past GHSA-5p4m-2wfm-xmqj ([#85](https://github.com/BeyondTrust/workload-credentials-action/issues/85)) ([2dea286](https://github.com/BeyondTrust/workload-credentials-action/commit/2dea2860fa1df7b4165298c04f547475a431db2f))
+* Switch to `/wlc` API path ([#103](https://github.com/BeyondTrust/workload-credentials-action/issues/103)) ([d4f10c4](https://github.com/BeyondTrust/workload-credentials-action/commit/d4f10c4d230a8e7a0e7f739c441983659e210f3e))
+
 ## 1.0.1 (2026-06-12)
 
 🎉 Initial public release, created manually outside release-please — see the [v1.0.1 release notes](https://github.com/BeyondTrust/workload-credentials-action/releases/tag/v1.0.1).
