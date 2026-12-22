@@ -1,6 +1,7 @@
-import { getInput, setFailed, getIDToken, info } from '@actions/core';
+import { getInput, setFailed, getIDToken, info, warning } from '@actions/core';
 import { load, JSON_SCHEMA } from 'js-yaml';
 import { createClient, fetchSecret } from './client';
+import { isReservedEnvName } from './reserved-env';
 import { setSecretOutput } from './secret';
 
 const API_BASE_URL = 'https://api.beyondtrust.io';
@@ -195,6 +196,25 @@ export async function run(): Promise<void> {
 
           if (req.exportToEnv) {
             const envName = name.toUpperCase();
+
+            // The workflow author names the variable when "key" is set; otherwise the name is
+            // whatever the secret's field is called, so it must not land on a variable that
+            // decides how later steps load code or resolve tools.
+            if (isReservedEnvName(envName)) {
+              if (!req.key) {
+                throw new Error(
+                  `Secret at "${req.path}" contains field "${k}", which would set the reserved environment ` +
+                    `variable "${envName}". Reserved variables control how later steps run and cannot be set ` +
+                    `from a secret's field names. Export it explicitly under a different name: ` +
+                    `{ path: "${req.path}", key: "${k}", output-name: "YOUR_NAME", export-to-env: true }.`,
+                );
+              }
+              warning(
+                `"${envName}" is a reserved environment variable that affects how later steps run. ` +
+                  `It is set here because the workflow asked for it by name; make sure that is intended.`,
+              );
+            }
+
             if (envNames.has(envName)) {
               throw new Error(
                 `Duplicate environment variable name "${envName}". Each env var must be unique when "export-to-env" is true.`,
