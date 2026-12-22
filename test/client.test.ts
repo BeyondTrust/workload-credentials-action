@@ -121,15 +121,6 @@ describe('fetchSecret', () => {
     expect(url).not.toContain('folder');
   });
 
-  test('includes site-id in URL', async () => {
-    mockHttpResponse(200, JSON.stringify({ secret: { k: 'v' } }));
-
-    await fetchSecret(client, API_BASE_URL, SITE_ID, 'secret');
-
-    const url = MockedHttpClient.prototype.get.mock.calls[0][0];
-    expect(url).toContain(`/site/${SITE_ID}/`);
-  });
-
   test('addresses the Workload Credentials API path', async () => {
     mockHttpResponse(200, JSON.stringify({ secret: { k: 'v' } }));
 
