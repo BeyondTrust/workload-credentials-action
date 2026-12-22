@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/BeyondTrust/workload-credentials-action/compare/v1.0.4...v2.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* require an output-name prefix when exporting all fields to the environment ([#95](https://github.com/BeyondTrust/workload-credentials-action/issues/95))
+
+### Features
+
+* require an output-name prefix when exporting all fields to the environment ([#95](https://github.com/BeyondTrust/workload-credentials-action/issues/95)) ([5b8d704](https://github.com/BeyondTrust/workload-credentials-action/commit/5b8d704e741e1d6856434e058f184d46040833ed))
+
 ## [1.0.4](https://github.com/BeyondTrust/workload-credentials-action/compare/v1.0.3...v1.0.4) (2026-12-22)
 
 
