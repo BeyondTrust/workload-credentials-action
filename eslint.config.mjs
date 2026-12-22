@@ -31,7 +31,9 @@ export default [{
         sourceType: "module",
     },
 
-    rules: {},
+    rules: {
+        "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
+    },
 }, {
     files: ["**/*.config.js", "**/*.config.cjs"],
     languageOptions: {
